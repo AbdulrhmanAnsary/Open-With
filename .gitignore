@@ -1,0 +1,22 @@
+# PowerShell specific ignores
+*.psd1
+*.psm1
+*.ps1xml
+*.psc1
+*.psrc
+
+# Pester test results
+*.trx
+*.xml
+
+# Visual Studio Code specific ignores
+.vscode/
+
+# General ignores
+*.log
+*.tmp
+*.bak
+*~
+
+# Pester test output directory
+Test-Results/
