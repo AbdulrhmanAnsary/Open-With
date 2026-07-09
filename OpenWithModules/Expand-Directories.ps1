@@ -11,7 +11,7 @@ function Expand-Directories {
     foreach ($path in $Paths) {
         # Check if the current path is a directory.
         if (Test-Path $path -PathType Container) {
-            Write-Verbose "Path '$path' is a directory. Expanding..."
+            Write-Verbose "Path \'$path\' is a directory. Expanding..."
             $gciParams = @{ Path = $path }
             # If -RecurseSwitch is provided, add the Recurse parameter to Get-ChildItem.
             if ($RecurseSwitch) {
@@ -22,7 +22,7 @@ function Expand-Directories {
         }
         # Check if the current path is a file.
         elseif (Test-Path $path -PathType Leaf) {
-            Write-Verbose "Path '$path' is a file. Adding directly."
+            Write-Verbose "Path \'$path\' is a file. Adding directly."
             $expandedFiles += $path
         }
         # If the path is neither a file nor a directory, warn and skip.

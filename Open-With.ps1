@@ -105,6 +105,14 @@ try {
 
     # Step 5: Validate that the final list of files actually exists and is accessible.
     $finalFilesToOpen = Validate-Targets -FilePaths $uniqueFiles
+    
+    # Start Delete me
+    Write-Host "DEBUG FILES:"
+    $finalFilesToOpen | ForEach-Object {
+      Write-Host "[$_]"
+    }
+    # End Delete me
+
     Write-Verbose "finalFilesToOpen: $finalFilesToOpen"
     if (-not $finalFilesToOpen) {
         Show-Usage -ScriptPath $PSCommandPath # Display usage if no valid files remain.

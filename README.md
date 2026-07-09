@@ -9,7 +9,6 @@ This project adheres to Clean Code principles, modularity, and robust error hand
 ## Features
 
 -   **Flexible Target Handling:** Opens single files, multiple files, directories, and wildcard patterns.
--   **Smart Launcher Resolution:** Prioritizes `.exe` files for launchers to ensure GUI applications open correctly.
 -   **Path Robustness:** Handles absolute and relative paths, as well as paths containing spaces and Unicode characters.
 -   **Directory Expansion:** Recursively expands directories to include all contained files.
 -   **Duplicate Removal:** Automatically removes duplicate file paths from the target list.
@@ -88,7 +87,6 @@ Open-With/
 └── OpenWithModules/
     ├── Show-Usage.ps1
     ├── Get-Launcher.ps1
-    ├── Prefer-Exe.ps1
     ├── Resolve-Targets.ps1
     ├── Expand-Directories.ps1
     ├── Remove-Duplicates.ps1

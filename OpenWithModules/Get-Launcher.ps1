@@ -1,6 +1,3 @@
-# Import Prefer-Exe function
-. "$PSScriptRoot\Prefer-Exe.ps1"
-
 function Get-Launcher {
     [CmdletBinding()]
     param(
@@ -8,24 +5,11 @@ function Get-Launcher {
         [string]$LauncherName # The name of the application to find (e.g., 'notepad', 'mpv').
     )
     try {
-        # Attempt to find all possible paths for the launcher application.
-        # Get-Command -All returns all commands with the specified name, including different extensions.
-        $launcherCommands = Get-Command $LauncherName -All -ErrorAction Stop
-        
-        # Extract all paths from the found commands.
-        $launcherPaths = $launcherCommands | Select-Object -ExpandProperty Path
-
-        Write-Verbose "Found potential launcher paths for '$LauncherName': $($launcherPaths -join ', ')"
-
-        # Use Prefer-Exe to select the .exe version if available, otherwise the first found path.
-        $preferredLauncherPath = Prefer-Exe -Paths $launcherPaths
-
-        if (-not $preferredLauncherPath) {
-            throw "No suitable launcher found for '$LauncherName'."
-        }
-
-        Write-Verbose "Preferred launcher path for '$LauncherName': '$preferredLauncherPath'."
-        return $preferredLauncherPath
+        # Attempt to find the full path of the launcher application.
+        # Get-Command will throw an error if the application is not found.
+        $launcherPath = (Get-Command $LauncherName -ErrorAction Stop).Path
+        Write-Verbose "Launcher '$LauncherName' found at '$launcherPath'."
+        return $launcherPath
     }
     catch {
         # If the launcher is not found, write an error message and return null.
